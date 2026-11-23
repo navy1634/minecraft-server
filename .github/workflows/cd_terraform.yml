@@ -1,13 +1,13 @@
 name: CD for Infrastructure
-on:
-  push:
-    branches:
-      - main
-      - develop
-    paths:
-      - "*"
-      - ".github/workflows/cd_terraform.yml"
-      - "!terraform/README.md"
+# on:
+#   push:
+#     branches:
+#       - main
+#       - develop
+#     paths:
+#       - "*"
+#       - ".github/workflows/cd_terraform.yml"
+#       - "!terraform/README.md"
 
 env:
   env: ${{ github.ref == 'refs/heads/main' && 'prd' || 'dev' }}
