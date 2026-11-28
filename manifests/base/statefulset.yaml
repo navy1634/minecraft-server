@@ -64,6 +64,34 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /data
+        - name: apply-server-properties
+          image: minecraft-server:25.11.26-beta
+          imagePullPolicy: Always
+          command:
+            - /bin/sh
+            - -ec
+          args:
+            - |
+              cp /etc/minecraft/server.properties /data/server.properties
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: server-properties
+              mountPath: /etc/minecraft
+              readOnly: true
         - name: discord-observer
           restartPolicy: Always
           image: minecraft-ops:1.36.6
@@ -129,6 +157,9 @@ spec:
             claimName: minecraft-data
         - name: tmp
           emptyDir: {}
+        - name: server-properties
+          configMap:
+            name: minecraft-server-properties
         - name: discord-webhook
           secret:
             secretName: minecraft-discord

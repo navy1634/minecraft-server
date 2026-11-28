@@ -6,4 +6,10 @@ resources:
   - services.yaml
   - statefulset.yaml
   - rbac.yaml
+  - backup-settings.yaml
   - cronjobs.yaml
+configMapGenerator:
+  - name: minecraft-server-properties
+    namespace: minecraft
+    files:
+      - server.properties

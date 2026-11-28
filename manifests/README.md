@@ -26,9 +26,14 @@ kubectl apply -k manifests/overlays/prd
 kubectl -n minecraft rollout status statefulset/minecraft --timeout=10m
 ```
 
+## server.properties の設定
+
+`manifests/base/server.properties` が設定の全文。
+initContainer `apply-server-properties` が Pod の起動ごとに、この内容で `/data/server.properties` を上書きする。
+
 ## バックアップの保持数
 
-`minecraft-backup-settings` ConfigMap の `retention-generations` に正の整数 X を設定する。バックアップは最新 X 世代を残す。値が未設定・不正な場合は Job が失敗し、既存アーカイブを削除しない。
+`minecraft-backup-settings` ConfigMap にある `retention-generations` により、バックアップは最新 X 世代を残す。
 PV の 30Gi は使用量制限ではない。サーバーデータと X 世代分の空き容量を確保する。
 
 ## バックアップからの復元
